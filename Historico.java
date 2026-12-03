@@ -1,31 +1,21 @@
 public class Historico {
-    private No raiz;
+    private Versao versaoRaiz;
+    private Versao versãoAtual;
 
     private boolean estaVazia(){
-        return raiz == null;
+        return versaoRaiz == null;
     }
 
-    public void adicionarHistórico(String texto){
-        raiz = adicionarHistórico(raiz, texto);
-    }
-
-    private No adicionarHistórico(No no, String texto){
-        
-        if(no == null) {
-            return new No(texto);
-        }
-        no.direita = adicionarHistórico(no.direita, texto);
-        return no;
-    }
-
-    private class No {
-        private String texto;
-        private No direita;
-        private No esquerda;
+    private class Versao {
+        private String conteudo;
+        private int id;
+        private Versao pai;
+        private Versao filho;
 
 
-        public No(String texto){
-            this.texto = texto;
+        public Versao(String conteudo){
+            this.conteudo = conteudo;
+            this.id += 1;
 
         }
 
