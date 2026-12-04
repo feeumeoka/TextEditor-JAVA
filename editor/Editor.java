@@ -18,4 +18,12 @@ public class Editor{
         inserir.executar(documento);
         historico.add(inserir);
     }
+
+    public void remover(int posicao){
+        if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");
+        
+        Instrucao remover = new Remover(posicao);
+        remover.executar(documento);
+        historico.add(remover);
+    }
 }
