@@ -1,4 +1,5 @@
 package instrucoes;
+import editor.Documento;
 public class Inserir implements Instrucao{
     private int posicao;
     private String texto;
