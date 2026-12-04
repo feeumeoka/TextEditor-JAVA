@@ -1,0 +1,21 @@
+package editor;
+import instrucoes.*;
+
+public class Editor{
+    final private Documento documento;
+    final private Historico historico;
+
+    public Editor(){
+        documento = new Documento();
+        historico = new Historico();
+    }
+
+    public void escrever(int posicao, String texto){
+        if(texto == null) throw new IllegalArgumentException("Texto inválido");
+        if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");
+    
+        Instrucao inserir = new Inserir(posicao, texto);
+        inserir.executar(documento);
+        historico.add(inserir);
+    }
+}

@@ -1,3 +1,5 @@
+package editor;
+
 public class Documento {
     private No inicio;
     private No fim;

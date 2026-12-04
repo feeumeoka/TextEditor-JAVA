@@ -1,3 +1,4 @@
+package instrucoes;
 public class Inserir implements Instrucao{
     private int posicao;
     private String texto;

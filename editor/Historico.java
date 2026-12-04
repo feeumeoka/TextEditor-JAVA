@@ -1,3 +1,6 @@
+package editor;
+import instrucoes.*;
+
 public class Historico {
     private Versao versaoRaiz;
     private Versao versaoAtual;
