@@ -26,4 +26,14 @@ public class Editor{
         remover.executar(documento);
         historico.add(remover);
     }
+
+    public void substituir(int posicao, String texto){
+        if(texto == null) throw new IllegalArgumentException("Texto inválido");
+        if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");
+    
+        Instrucao substituir = new Substituir(posicao, texto);
+        substituir.executar(documento);
+        historico.add(substituir);
+    }
+
 }
