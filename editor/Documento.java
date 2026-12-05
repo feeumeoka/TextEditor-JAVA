@@ -65,9 +65,12 @@ public class Documento {
 
     public void inserirPosicao(String texto, int posicao){
         if (texto == null) throw new IllegalArgumentException("Texto inválido");
-        if (posicao < 0 || posicao > quantidadeLinhas - 1) throw new IllegalArgumentException("Posição inválida.");
+        if (posicao < 0 || posicao > quantidadeLinhas) throw new IllegalArgumentException("Posição inválida.");
         
-        if (estaVazia()) inserirInicio(texto);
+        if (estaVazia()) {
+            inserirInicio(texto);
+            return;
+        }
         if (posicao == 0) {
             inserirInicio(texto);
             return;
