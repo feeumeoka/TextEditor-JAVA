@@ -16,6 +16,10 @@ public class Remover implements Instrucao{
 
     @Override 
     public void desfazer(Documento doc){
-        doc.inserirPosicao(texto, posicao);
+        if(doc.estaVazia()){
+            doc.inserirInicio(texto);
+            return;
+        }
+        doc.inserirPosicao(texto, posicao - 1);
     }
 }
