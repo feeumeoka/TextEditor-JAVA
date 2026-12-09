@@ -37,10 +37,7 @@ public class Editor{
         historico.add(substituir);
     }
 
-    public void undo(int posicao){
-        if(documento == null) throw new IllegalArgumentException("Não há documento para desfazer algo.");
-        if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");    }
-        
+    public void undo(){        
         historico.undo(documento);
-
+    }
 }
