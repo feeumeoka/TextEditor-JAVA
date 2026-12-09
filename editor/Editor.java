@@ -19,7 +19,8 @@ public class Editor{
         historico.add(inserir);
     }
 
-    public void remover(int posicao){
+    public void apagar(int posicao){
+        if(documento.estaVazia()) throw new IllegalArgumentException("Documento já está vazio.");
         if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");
         
         Instrucao remover = new Remover(posicao);
@@ -35,5 +36,11 @@ public class Editor{
         substituir.executar(documento);
         historico.add(substituir);
     }
+
+    public void undo(int posicao){
+        if(documento == null) throw new IllegalArgumentException("Não há documento para desfazer algo.");
+        if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");    }
+        
+        historico.undo(documento);
 
 }
