@@ -35,7 +35,7 @@ public class Historico {
     }
 
     public void undo(Documento doc){
-            if (estaVazia()) throw new IllegalArgumentException("Não há nada no histórico para desfazer.");
+            if (versaoAtual == versaoRaiz) throw new IllegalStateException("Não há nada no histórico para desfazer.");
 
             versaoAtual.instrucao.desfazer(doc);
             versaoAtual = versaoAtual.pai;
