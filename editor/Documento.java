@@ -173,19 +173,20 @@ public class Documento {
         if(estaVazia()) throw new IllegalArgumentException("Erro: Não há nada no documento.");
         
         if(linhaEscolhida == 0) {
-            String save = removerInicio();
-            inserirInicio(novoTexto);
+            String save = inicio.valor;
+            inicio.valor = novoTexto;
             return save;
         }
         if(linhaEscolhida == quantidadeLinhas - 1){
-            String save = removerFim();
-            inserirFim(novoTexto);
+            String save = fim.valor;
+            fim.valor = novoTexto;
             return save;
         }
 
-        String save = removerPosicao(linhaEscolhida);
-        inserirPosicao(novoTexto, linhaEscolhida);
-
+        No posicao = buscarNo(linhaEscolhida);
+        String save = posicao.valor;
+        posicao.valor = novoTexto;
+        
         return save;
     }
 
