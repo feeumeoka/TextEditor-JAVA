@@ -30,6 +30,7 @@ public class Historico {
                 atual = atual.proximoIrmao;
             }
             atual.proximoIrmao = novaVersao;
+            versaoAtual = atual.proximoIrmao;
         }
     }
 
