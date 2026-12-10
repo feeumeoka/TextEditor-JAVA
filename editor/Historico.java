@@ -17,7 +17,7 @@ public class Historico {
             return;
         }
 
-        Versao novaVersao = new Versao(idAtual++, instrucao);
+        Versao novaVersao = new Versao(++idAtual, instrucao);
         novaVersao.pai = versaoAtual;
 
         if (versaoAtual.primeiroFilho == null){
