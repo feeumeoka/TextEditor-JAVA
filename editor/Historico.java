@@ -13,7 +13,6 @@ public class Historico {
     public void add(Instrucao instrucao){
         if (estaVazia()){
             versaoAtual = new Versao(0, instrucao);
-            versaoRaiz = versaoAtual;
             idAtual = 0;
             return;
         }
