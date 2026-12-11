@@ -20,6 +20,6 @@ public class Remover implements Instrucao{
             doc.inserirInicio(texto);
             return;
         }
-        doc.inserirPosicao(texto, posicao - 1);
+        doc.inserirPosicao(texto, posicao);
     }
 }
