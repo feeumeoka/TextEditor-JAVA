@@ -145,26 +145,6 @@ public class Documento {
         }
     }
 
-    public void moverLinha(int linhaEscolhida, int linhaDestino){
-        if (estaVazia()) throw new IllegalArgumentException("Documento vazio.");
-        else if (linhaEscolhida > quantidadeLinhas - 1 || linhaEscolhida < 0 ) {
-            throw new IllegalArgumentException("A linha que deseja movimentar é inválida.");
-        } 
-        else if (linhaDestino > quantidadeLinhas - 1 || linhaDestino < 0) {
-            throw new IllegalArgumentException("A linha onde deseja movimentar é inválida.");
-        }
-        if(linhaEscolhida == linhaDestino) return;
-
-        No escolhido = buscarNo(linhaEscolhida);
-
-        if (linhaEscolhida < linhaDestino) {
-            removerPosicao(linhaEscolhida);
-            inserirPosicao(escolhido.valor, linhaDestino - 1);
-        } else {
-            removerPosicao(linhaEscolhida);
-            inserirPosicao(escolhido.valor, linhaDestino);
-        }
-    }
     public String alterarLinha(int linhaEscolhida, String novoTexto){
         if(novoTexto == null) throw new IllegalArgumentException("Erro: Não foi informado nenhum texto.");
         if(estaVazia()) throw new IllegalArgumentException("Erro: Não há nada no documento.");
