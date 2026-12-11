@@ -168,17 +168,6 @@ public class Documento {
     public String alterarLinha(int linhaEscolhida, String novoTexto){
         if(novoTexto == null) throw new IllegalArgumentException("Erro: Não foi informado nenhum texto.");
         if(estaVazia()) throw new IllegalArgumentException("Erro: Não há nada no documento.");
-        
-        if(linhaEscolhida == 0) {
-            String save = inicio.valor;
-            inicio.valor = novoTexto;
-            return save;
-        }
-        if(linhaEscolhida == quantidadeLinhas - 1){
-            String save = fim.valor;
-            fim.valor = novoTexto;
-            return save;
-        }
 
         No posicao = buscarNo(linhaEscolhida);
         String save = posicao.valor;
