@@ -67,29 +67,25 @@ public class Documento {
         if (texto == null) throw new IllegalArgumentException("Texto inválido");
         if (posicao < 0 || posicao > quantidadeLinhas) throw new IllegalArgumentException("Posição inválida.");
         
-        if (estaVazia()) {
+        if (estaVazia() || posicao == 0) {
             inserirInicio(texto);
-            return;
         }
-        if (posicao == 0) {
-            inserirInicio(texto);
-            return;
-        }
-        if (posicao == quantidadeLinhas - 1) {
+        else if (posicao == quantidadeLinhas - 1) {
             inserirFim(texto);
-            return;
         }
+        else {
+            No novo = new No(texto);
+            No atual = buscarNo(posicao);
 
-        No novo = new No(texto);
-        No atual = buscarNo(posicao);
+            novo.proximo = atual.proximo;
+            novo.anterior = atual;
 
-        novo.proximo = atual.proximo;
-        novo.anterior = atual;
+            atual.proximo.anterior = novo;
+            atual.anterior.proximo = novo;
 
-        atual.proximo.anterior = novo;
-        atual.anterior.proximo = novo;
-
-        quantidadeLinhas++;
+            quantidadeLinhas++;
+        }
+        
     }
     
     public String removerInicio(){
@@ -128,17 +124,17 @@ public class Documento {
 
     public String removerPosicao(int posicao){
         if (estaVazia()) return null;
-        if (posicao < 0 || posicao > quantidadeLinhas - 1) throw new IllegalArgumentException("Posição inválida.");
+        if (posicao < 0 || posicao > quantidadeLinhas) throw new IllegalArgumentException("Posição inválida.");
         
         if(posicao == 0){
             String valor = removerInicio();
             return valor;
         }
-        if(posicao == quantidadeLinhas - 1){
+        else if(posicao == quantidadeLinhas - 1){
             String valor = removerFim();
             return valor;
         }
-
+        else {
         No atual = buscarNo(posicao);
 
         atual.proximo.anterior = atual.anterior;
@@ -146,6 +142,7 @@ public class Documento {
         quantidadeLinhas--;
 
         return atual.valor;
+        }
     }
 
     public void moverLinha(int linhaEscolhida, int linhaDestino){
