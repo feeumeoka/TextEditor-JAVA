@@ -4,20 +4,33 @@ import instrucoes.*;
 public class Editor{
     final private Documento documento;
     final private Historico historico;
+    private int cursor;
 
     public Editor(){
         documento = new Documento();
         historico = new Historico();
+        cursor = 0;
     }
 
     public void escrever(int posicao, String texto){
         if(texto == null) throw new IllegalArgumentException("Texto inválido");
         if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");
-    
+
         Instrucao inserir = new Inserir(posicao, texto);
         inserir.executar(documento);
         historico.add(inserir);
+        cursor = posicao;
     }
+
+    public void escrever(String texto){
+        if(texto == null) throw new IllegalArgumentException("Texto inválido");
+
+        Instrucao inserir = new Inserir(cursor, texto);
+        inserir.executar(documento);
+        historico.add(inserir);
+        cursor++;
+    }
+
 
     public void apagar(int posicao){
         if(documento.estaVazia()) throw new IllegalArgumentException("Documento já está vazio.");
@@ -28,11 +41,27 @@ public class Editor{
         historico.add(remover);
     }
 
+    public void apagar(){
+        if(documento.estaVazia()) throw new IllegalArgumentException("Documento já está vazio.");
+        
+        Instrucao remover = new Remover(cursor);
+        remover.executar(documento);
+        historico.add(remover);
+    }
+
     public void substituir(int posicao, String texto){
         if(texto == null) throw new IllegalArgumentException("Texto inválido");
         if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");
     
         Instrucao substituir = new Substituir(posicao, texto);
+        substituir.executar(documento);
+        historico.add(substituir);
+    }
+
+    public void substituir(String texto){
+        if(texto == null) throw new IllegalArgumentException("Texto inválido");
+    
+        Instrucao substituir = new Substituir(cursor, texto);
         substituir.executar(documento);
         historico.add(substituir);
     }
