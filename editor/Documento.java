@@ -70,7 +70,7 @@ public class Documento {
         if (estaVazia() || posicao == 0) {
             inserirInicio(texto);
         }
-        else if (posicao == quantidadeLinhas - 1) {
+        else if (posicao == quantidadeLinhas) {
             inserirFim(texto);
         }
         else {
