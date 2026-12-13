@@ -77,8 +77,8 @@ public class Documento {
             No novo = new No(texto);
             No atual = buscarNo(posicao);
 
-            novo.proximo = atual.proximo;
-            novo.anterior = atual;
+            novo.proximo = atual;
+            novo.anterior = atual.anterior;
 
             atual.proximo.anterior = novo;
             atual.anterior.proximo = novo;
