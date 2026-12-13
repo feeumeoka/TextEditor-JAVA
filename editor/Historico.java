@@ -7,7 +7,7 @@ public class Historico {
     private int idAtual;
 
     private boolean estaVazia(){
-        return versaoRaiz.instrucao == null;
+        return versaoAtual == versaoRaiz;
     }
 
     public Historico(){
