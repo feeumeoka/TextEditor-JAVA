@@ -6,10 +6,6 @@ public class Historico {
     private Versao versaoAtual;
     private int idAtual;
 
-    private boolean estaVazia(){
-        return versaoAtual == versaoRaiz;
-    }
-
     public Historico(){
         idAtual = 0;
         versaoRaiz = new Versao(idAtual, null);
@@ -18,24 +14,13 @@ public class Historico {
 
 
     public void add(Instrucao instrucao){
-        if (estaVazia()){
-            versaoAtual = new Versao(0, instrucao);
-            idAtual = 0;
-            return;
-        }
-
         Versao novaVersao = new Versao(++idAtual, instrucao);
         novaVersao.pai = versaoAtual;
 
-        if (versaoAtual.filhoRecente == null){
-            versaoAtual.filhoRecente = novaVersao;
-            versaoAtual = versaoAtual.filhoRecente;
-
-        } else {
-            versaoAtual.irmaoAnterior = versaoAtual.filhoRecente;
-            versaoAtual.filhoRecente = novaVersao;
-            versaoAtual = versaoAtual.filhoRecente;
-        }
+        Versao antigoRecente = versaoAtual.filhoRecente;
+        novaVersao.irmaoAnterior = antigoRecente;
+        versaoAtual.filhoRecente = novaVersao;
+        versaoAtual = versaoAtual.filhoRecente;
     }
 
     public void undo(Documento doc){
