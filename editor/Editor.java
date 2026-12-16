@@ -63,6 +63,7 @@ public class Editor{
         Instrucao substituir = new Substituir(posicao, texto);
         substituir.executar(documento);
         historico.add(substituir);
+        cursor = posicao + 1;
     }
 
     public void substituir(String texto){
@@ -71,13 +72,18 @@ public class Editor{
         Instrucao substituir = new Substituir(cursor, texto);
         substituir.executar(documento);
         historico.add(substituir);
+        cursor++;
     }
 
     public void undo(){        
         historico.undo(documento);
+        if(cursor-- < 0) { cursor = 0; } 
+        else { cursor--; }
     }
 
     public void redo(){
         historico.redo(documento);
+        if(cursor-- > documento.getquantidadeLinhas()) { cursor = documento.getquantidadeLinhas(); } 
+        else { cursor++; }
     }
 }
