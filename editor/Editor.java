@@ -19,7 +19,7 @@ public class Editor{
         Instrucao inserir = new Inserir(posicao, texto);
         inserir.executar(documento);
         historico.add(inserir);
-        cursor = posicao;
+        cursor = posicao + 1;
     }
 
     public void escrever(String texto){
@@ -37,6 +37,9 @@ public class Editor{
         if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");
         
         Instrucao remover = new Remover(posicao);
+        cursor = posicao - 1;
+        if(cursor <= 0) throw new IllegalArgumentException("Não há linha acessivel.");
+
         remover.executar(documento);
         historico.add(remover);
     }
@@ -45,8 +48,12 @@ public class Editor{
         if(documento.estaVazia()) throw new IllegalArgumentException("Documento já está vazio.");
         
         Instrucao remover = new Remover(cursor);
+        cursor--;
+        if(cursor <= 0) throw new IllegalArgumentException("Não há linha acessivel.");
+
         remover.executar(documento);
         historico.add(remover);
+        
     }
 
     public void substituir(int posicao, String texto){
@@ -68,5 +75,9 @@ public class Editor{
 
     public void undo(){        
         historico.undo(documento);
+    }
+
+    public void redo(){
+        historico.redo(documento);
     }
 }
