@@ -17,6 +17,11 @@ public class Editor{
         cursor = (cursor < 0) ? 0 : min;
     }
 
+    public void irParaLinha(int posicao){
+        if (posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida.");
+        cursor = posicao;
+    }
+
     public void escrever(int posicao, String texto){
         if(texto == null) throw new IllegalArgumentException("Texto inválido");
         if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");
