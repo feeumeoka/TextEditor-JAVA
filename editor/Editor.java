@@ -77,13 +77,11 @@ public class Editor{
 
     public void undo(){        
         historico.undo(documento);
-        if(cursor-- < 0) { cursor = 0; } 
-        else { cursor--; }
+        cursor = (cursor < 0) ? 0 : cursor--;
     }
 
     public void redo(){
         historico.redo(documento);
-        if(cursor-- > documento.getquantidadeLinhas()) { cursor = documento.getquantidadeLinhas(); } 
-        else { cursor++; }
+        cursor = (cursor-- > documento.getquantidadeLinhas()) ? documento.getquantidadeLinhas() : cursor++;
     }
 }
