@@ -80,7 +80,7 @@ public class Documento {
             novo.proximo = atual;
             novo.anterior = atual.anterior;
 
-            atual.proximo.anterior = novo;
+            atual.anterior = novo;
             atual.anterior.proximo = novo;
 
             quantidadeLinhas++;
