@@ -12,6 +12,11 @@ public class Editor{
         cursor = 0;
     }
 
+    private void ajustarCursor(){
+        int min = Math.min(cursor, documento.getquantidadeLinhas());
+        cursor = (cursor < 0) ? 0 : min;
+    }
+
     public void escrever(int posicao, String texto){
         if(texto == null) throw new IllegalArgumentException("Texto inválido");
         if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");
@@ -30,12 +35,11 @@ public class Editor{
     public void apagar(int posicao){
         if(documento.estaVazia()) throw new IllegalArgumentException("Documento já está vazio.");
         if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");
-        if(posicao - 1 < 0) throw new IllegalArgumentException("Não há linha acessivel.");
 
         Instrucao remover = new Remover(posicao);
         remover.executar(documento);
         historico.add(remover);
-        cursor = posicao - 1;
+        cursor = posicao;
     }
 
     public void apagar(){
@@ -58,9 +62,11 @@ public class Editor{
 
     public void undo(){        
         historico.undo(documento);
+        ajustarCursor();
     }
 
     public void redo(){
         historico.redo(documento);
+        ajustarCursor();
     }
 }
