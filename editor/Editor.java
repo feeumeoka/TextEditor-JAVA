@@ -23,37 +23,23 @@ public class Editor{
     }
 
     public void escrever(String texto){
-        if(texto == null) throw new IllegalArgumentException("Texto inválido");
-
-        Instrucao inserir = new Inserir(cursor, texto);
-        inserir.executar(documento);
-        historico.add(inserir);
-        cursor++;
+        escrever(cursor, texto);
     }
 
 
     public void apagar(int posicao){
         if(documento.estaVazia()) throw new IllegalArgumentException("Documento já está vazio.");
         if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");
-        
-        Instrucao remover = new Remover(posicao);
-        cursor = posicao - 1;
-        if(cursor <= 0) throw new IllegalArgumentException("Não há linha acessivel.");
+        if(posicao - 1 < 0) throw new IllegalArgumentException("Não há linha acessivel.");
 
+        Instrucao remover = new Remover(posicao);
         remover.executar(documento);
         historico.add(remover);
+        cursor = posicao - 1;
     }
 
     public void apagar(){
-        if(documento.estaVazia()) throw new IllegalArgumentException("Documento já está vazio.");
-        
-        Instrucao remover = new Remover(cursor);
-        cursor--;
-        if(cursor <= 0) throw new IllegalArgumentException("Não há linha acessivel.");
-
-        remover.executar(documento);
-        historico.add(remover);
-        
+        apagar(cursor - 1);
     }
 
     public void substituir(int posicao, String texto){
@@ -67,21 +53,14 @@ public class Editor{
     }
 
     public void substituir(String texto){
-        if(texto == null) throw new IllegalArgumentException("Texto inválido");
-    
-        Instrucao substituir = new Substituir(cursor, texto);
-        substituir.executar(documento);
-        historico.add(substituir);
-        cursor++;
+        substituir(cursor - 1, texto);
     }
 
     public void undo(){        
         historico.undo(documento);
-        cursor = (cursor < 0) ? 0 : cursor--;
     }
 
     public void redo(){
         historico.redo(documento);
-        cursor = (cursor-- > documento.getquantidadeLinhas()) ? documento.getquantidadeLinhas() : cursor++;
     }
 }
