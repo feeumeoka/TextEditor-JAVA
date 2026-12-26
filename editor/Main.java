@@ -9,45 +9,72 @@ public class Main {
         Editor editor = new Editor();
         boolean continuar = true;
 
-        do {
+        while (continuar) {
+            editor.listarDocumento();
             System.out.println("""
-            1. Escrever
-            2. Apagar
-            3. Substituir
-            4. Retroceder
-            5. Refazer""");
-            int escolha = sc.nextInt();
+                Escolha uma das opções:
+                1. Escrever
+                2. Substituir
+                3. Apagar
+                4. Retroceder
+                5. Refazer
+                6. Sair""");
 
-            switch (escolha) {
-                case 1:
-                    String escrever = sc.next();
-                    editor.escrever(escrever);
-                    break;
-                case 2:
-                    editor.apagar();
-                    break;
-                case 3:
-                    String novoTexto = sc.next();
-                    editor.substituir(novoTexto);
-                    break;
-                case 4:
-                    editor.undo();
-                    break;
-                case 5:
-                    editor.redo();
-                    break;
-                default:
-                    throw new AssertionError();
+            try{
+                int escolha = Integer.parseInt(sc.nextLine());
+                switch (escolha) {
+                    case 1 -> {
+                        Integer posicao = lerPosicaoOpcional(sc);
+                        String texto = lerTexto(sc);
+                        if(posicao == null)  {
+                            editor.escrever(texto);
+                        } else {
+                            editor.escrever(posicao, texto);
+                        }
+                    }
+                    case 2 -> {
+                        Integer posicao = lerPosicaoOpcional(sc);
+                        String texto = lerTexto(sc);
+                        if(posicao == null)  {
+                            editor.substituir(texto);
+                        } else {
+                            editor.substituir(posicao, texto);
+                        }
+                    }
+                    case 3 -> {
+                        Integer posicao = lerPosicaoOpcional(sc);
+                        if(posicao == null)  {
+                            editor.apagar();
+                        } else {
+                            editor.apagar(posicao);
+                        }
+                    }
+
+                    case 4 -> editor.undo();
+                    case 5 -> editor.redo();
+                    case 6 -> continuar = false;
+                    default -> System.out.println("Opção inválida");        
+                }
+            } catch(NumberFormatException erro){
+                System.out.println("Digite um número válido: " + erro.getMessage());
+            } catch(IllegalArgumentException | IllegalStateException erro) {
+                System.out.println("Erro: " + erro.getMessage());
             }
 
+        editor.listarDocumento();
+    }
+}
+    
+    private static Integer lerPosicaoOpcional(Scanner sc){
+        System.out.println("Posição (Enter para usar o cursor): ");
+        String linha = sc.nextLine().trim();
+        if (linha.isEmpty()) return null;
+        return Integer.parseInt(linha) - 1;
+    }
 
-            System.out.println("Deseja continuar? (S/N)");
-            String opcao = sc.next();
-            if (opcao.toLowerCase().compareTo("n") == 0){
-                continuar = false;
-            }
-
-        } while (continuar);
-        
-    }    
+    private static String lerTexto(Scanner sc){
+        System.out.println("Texto: ");
+        return sc.nextLine();
+    }
+    
 }
