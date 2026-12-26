@@ -60,8 +60,6 @@ public class Main {
             } catch(IllegalArgumentException | IllegalStateException erro) {
                 System.out.println("Erro: " + erro.getMessage());
             }
-
-        editor.listarDocumento();
     }
 }
     
