@@ -51,6 +51,14 @@ public class Editor{
         apagar(cursor - 1);
     }
 
+    public void goTo(int idVersao, Documento doc){
+        historico.goTo(idVersao, doc);
+    }
+
+    public void historico(){
+        historico.history();
+    }
+
     public void substituir(int posicao, String texto){
         if(texto == null) throw new IllegalArgumentException("Texto inválido");
         if(posicao < 0 || posicao > documento.getquantidadeLinhas()) throw new IllegalArgumentException("Posição inválida");
