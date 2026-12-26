@@ -51,8 +51,8 @@ public class Editor{
         apagar(cursor - 1);
     }
 
-    public void goTo(int idVersao, Documento doc){
-        historico.goTo(idVersao, doc);
+    public void goTo(int idVersao){
+        historico.goTo(idVersao, documento);
     }
 
     public void historico(){
