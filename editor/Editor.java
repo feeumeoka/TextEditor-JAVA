@@ -48,7 +48,7 @@ public class Editor{
     }
 
     public void apagar(){
-        apagar(cursor - 1);
+        apagar(cursor);
     }
 
     public void substituir(int posicao, String texto){
