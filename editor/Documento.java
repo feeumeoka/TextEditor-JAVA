@@ -77,11 +77,12 @@ public class Documento {
             No novo = new No(texto);
             No atual = buscarNo(posicao);
 
+            No aux = atual.anterior;
             novo.proximo = atual;
             novo.anterior = atual.anterior;
 
+            aux.proximo = novo;
             atual.anterior = novo;
-            atual.anterior.proximo = novo;
 
             quantidadeLinhas++;
         }
