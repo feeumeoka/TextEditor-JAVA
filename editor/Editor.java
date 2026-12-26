@@ -78,4 +78,8 @@ public class Editor{
     public void listarDocumento(){
         documento.listarDocumento();
     }
+
+    public int getCursor() {
+        return cursor;
+    }
 }
