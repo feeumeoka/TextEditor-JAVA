@@ -74,4 +74,8 @@ public class Editor{
         historico.redo(documento);
         ajustarCursor();
     }
+
+    public void listarDocumento(){
+        documento.listarDocumento();
+    }
 }
