@@ -18,7 +18,9 @@ public class Main {
                 3. Apagar
                 4. Retroceder
                 5. Refazer
-                6. Sair""");
+                6. Ver histórico de versões
+                7. Ir para versão
+                8. Sair""");
 
             try{
                 int escolha = Integer.parseInt(sc.nextLine());
@@ -52,7 +54,12 @@ public class Main {
 
                     case 4 -> editor.undo();
                     case 5 -> editor.redo();
-                    case 6 -> continuar = false;
+                    case 6 -> editor.historico();
+                    case 7 -> {
+                        int versao = lerVersao(sc);
+                        editor.goTo(versao);
+                    }
+                    case 8 -> continuar = false;
                     default -> System.out.println("Opção inválida");        
                 }
             } catch(NumberFormatException erro){
@@ -68,6 +75,11 @@ public class Main {
         String linha = sc.nextLine().trim();
         if (linha.isEmpty()) return null;
         return Integer.parseInt(linha) - 1;
+    }
+
+    private static int lerVersao(Scanner sc){
+        System.out.println("Versão selecionada: ");
+        return Integer.parseInt(sc.nextLine());
     }
 
     private static String lerTexto(Scanner sc){
