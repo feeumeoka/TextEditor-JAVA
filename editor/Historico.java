@@ -2,25 +2,59 @@ package editor;
 import instrucoes.*;
 
 public class Historico {
-    private Versao versaoRaiz;
+    final private Versao versaoRaiz;
     private Versao versaoAtual;
-    private int idAtual;
+    private int idRecente;
 
     public Historico(){
-        idAtual = 0;
-        versaoRaiz = new Versao(idAtual, null);
+        idRecente = 0;
+        versaoRaiz = new Versao(0, null);
         versaoAtual = versaoRaiz;
+    }
+
+    public String history(){
+        StringBuilder sb = new StringBuilder();
+        percorrerHistorico(versaoRaiz, 0, sb);
+        return sb.toString();
+    }
+
+    private void percorrerHistorico(Versao v, int profundidade, StringBuilder sb){
+        
+        sb.append("  ".repeat(profundidade));
+        sb.append(v.id).append(" ");
+        if(v.instrucao == null) {
+            sb.append("(inicio)");
+        } else {
+            sb.append(v.instrucao.toString());
+        }
+
+        if(v == versaoAtual) sb.append("(atual)");
+        sb.append("\n");
+
+        for(Versao filho = v.filhoRecente; filho != null; filho = filho.irmaoAnterior){
+            percorrerHistorico(filho, profundidade + 1, sb);
+        }
+        
     }
 
 
     public void add(Instrucao instrucao){
-        Versao novaVersao = new Versao(++idAtual, instrucao);
+        Versao novaVersao = new Versao(++idRecente, instrucao);
         novaVersao.pai = versaoAtual;
 
         Versao antigoRecente = versaoAtual.filhoRecente;
         novaVersao.irmaoAnterior = antigoRecente;
         versaoAtual.filhoRecente = novaVersao;
         versaoAtual = versaoAtual.filhoRecente;
+    }
+    
+    public void goTo (int idVersao, Documento doc ) {
+        if(idVersao < 0 || idVersao > idRecente) throw new IllegalArgumentException("ID inválido.");
+        Versao atual = versaoAtual;
+        while(atual.id != idVersao){
+            atual.pai.instrucao.desfazer(doc);
+            versaoAtual = atual.pai;
+        }
     }
 
     public void undo(Documento doc){
