@@ -48,7 +48,7 @@ public class Editor{
     }
 
     public void apagar(){
-        apagar(cursor);
+        apagar(cursor - 1);
     }
 
     public void substituir(int posicao, String texto){
@@ -76,7 +76,11 @@ public class Editor{
     }
 
     public void listarDocumento(){
+        System.out.println();
+        System.out.println("Documento impresso:");
         documento.listarDocumento();
+        System.out.println();
+        System.out.println();
     }
 
     public int getCursor() {
