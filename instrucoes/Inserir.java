@@ -18,4 +18,9 @@ public class Inserir implements Instrucao{
     public void desfazer(Documento doc){
         doc.removerPosicao(posicao);
     }
+
+    @Override
+    public String toString(){
+        return "Inserir (" + posicao + texto + ")"; 
+    } 
 }

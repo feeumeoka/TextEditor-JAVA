@@ -22,4 +22,9 @@ public class Remover implements Instrucao{
         }
         doc.inserirPosicao(texto, posicao);
     }
+
+    @Override
+    public String toString(){
+        return "Remover (" + posicao + texto + ")"; 
+    } 
 }

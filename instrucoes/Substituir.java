@@ -20,4 +20,9 @@ public class Substituir implements Instrucao {
     public void desfazer(Documento doc){
         doc.alterarLinha(posicao, textoAntigo);
     }
+
+    @Override
+    public String toString(){
+        return "Substituir (" + posicao + texto + ")"; 
+    } 
 }
