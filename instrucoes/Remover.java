@@ -25,6 +25,6 @@ public class Remover implements Instrucao{
 
     @Override
     public String toString(){
-        return "Remover (" + posicao + texto + ")"; 
+        return "Remover (" + (posicao + 1) + " - " + texto + ")"; 
     } 
 }

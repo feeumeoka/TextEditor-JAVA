@@ -23,6 +23,6 @@ public class Substituir implements Instrucao {
 
     @Override
     public String toString(){
-        return "Substituir (" + posicao + texto + ")"; 
+        return "Substituir (" + (posicao + 1) + " - " + textoAntigo + ", por: " + textoNovo + ")"; 
     } 
 }

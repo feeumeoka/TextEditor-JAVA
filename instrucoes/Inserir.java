@@ -21,6 +21,6 @@ public class Inserir implements Instrucao{
 
     @Override
     public String toString(){
-        return "Inserir (" + posicao + texto + ")"; 
+        return "Inserir (" + (posicao + 1) + " - " + texto + ")"; 
     } 
 }
