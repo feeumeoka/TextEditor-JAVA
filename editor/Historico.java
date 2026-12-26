@@ -19,7 +19,6 @@ public class Historico {
     }
 
     private void percorrerHistorico(Versao v, int profundidade, StringBuilder sb){
-        
         sb.append("  ".repeat(profundidade));
         sb.append(v.id).append(" ");
         if(v.instrucao == null) {
@@ -34,9 +33,7 @@ public class Historico {
         for(Versao filho = v.filhoRecente; filho != null; filho = filho.irmaoAnterior){
             percorrerHistorico(filho, profundidade + 1, sb);
         }
-        
     }
-
 
     public void add(Instrucao instrucao){
         Versao novaVersao = new Versao(++idRecente, instrucao);
@@ -50,11 +47,29 @@ public class Historico {
     
     public void goTo (int idVersao, Documento doc ) {
         if(idVersao < 0 || idVersao > idRecente) throw new IllegalArgumentException("ID inválido.");
-        Versao atual = versaoAtual;
-        while(atual.id != idVersao){
-            atual.pai.instrucao.desfazer(doc);
-            versaoAtual = atual.pai;
+        Versao destino = buscar(versaoRaiz, idVersao);
+        if(destino == versaoAtual) return;
+        if(destino == null) throw new IllegalArgumentException("ID inválido.");
+        while (versaoAtual != versaoRaiz){
+            undo(doc);
         }
+        refazerAte(destino, doc);
+    }
+
+    private Versao buscar(Versao v, int id){
+        if(v.id == id) return v;
+        for(Versao filho = v.filhoRecente; filho != null; filho = filho.irmaoAnterior){
+            Versao buscada = buscar(filho, id);
+            if (buscada != null) return buscada;
+        }
+        return null;
+    }
+
+    private void refazerAte(Versao v, Documento doc){
+        if(v == versaoRaiz) return;
+        refazerAte(v.pai, doc);
+        v.instrucao.executar(doc);
+        versaoAtual = v;
     }
 
     public void undo(Documento doc){
