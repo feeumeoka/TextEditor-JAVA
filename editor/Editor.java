@@ -56,7 +56,7 @@ public class Editor{
     }
 
     public void historico(){
-        historico.history();
+        System.out.println(historico.history());
     }
 
     public void substituir(int posicao, String texto){
@@ -71,6 +71,14 @@ public class Editor{
 
     public void substituir(String texto){
         substituir(cursor - 1, texto);
+    }
+
+    public void substituirTudo(String termo, String novoTexto){
+        documento.substituirTudo(termo, novoTexto);
+    }
+
+    public String buscarTermo(String termo){
+        return documento.procurarTermo(termo);
     }
 
     public void undo(){        
