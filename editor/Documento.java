@@ -26,6 +26,43 @@ public class Documento {
         return noAtual;
 
     }
+
+    public String procurarTermo(String termo){
+        if(termo.isBlank()) throw new IllegalArgumentException("Termo inválido");
+        
+        String valores = "";
+        int posicao = 1;
+        No aux = inicio;
+        
+        while(aux != null){
+            if(aux.valor.contains(termo)){
+                valores += posicao + " " + aux.valor + "\n";
+            }
+            posicao++;
+            aux = aux.proximo;
+        }
+        
+        return valores;
+    }
+
+    public Alteracao substituirTudo(String termo, String novoTexto){
+        if(termo.isBlank()) throw new IllegalArgumentException("Termo de busca inválido.");
+        if(novoTexto.isBlank()) throw new IllegalArgumentException("texto inválido.");
+        
+        Alteracao alt = new Alteracao();
+        int posicao = 1;
+        No aux = inicio;
+        
+        while(aux != null){
+            if(aux.valor.contains(termo)){
+                alt.adicionarAlteracao(posicao, aux.valor);
+                aux.valor = aux.valor.replace(termo, novoTexto);
+            }
+            posicao++;
+            aux = aux.proximo;
+        }
+        return alt;
+    }
     
     public void inserirInicio(String texto) {
         if (texto == null) throw new IllegalArgumentException("Texto inválido.");
